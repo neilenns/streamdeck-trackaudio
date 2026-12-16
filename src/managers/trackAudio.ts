@@ -75,7 +75,7 @@ class TrackAudioManager extends EventEmitter {
    * @returns True if there is an open connection to TrackAudio, false otherwise.
    */
   get isConnected() {
-    return this.socket !== null && this.socket.readyState === WebSocket.OPEN;
+    return this.socket?.readyState === WebSocket.OPEN;
   }
 
   /**
@@ -120,7 +120,7 @@ class TrackAudioManager extends EventEmitter {
     this.socket.on("error", (err: Error & { code: string }) => {
       if (err.code === "ECONNREFUSED") {
         logger.debug(
-          "Unable to connect to TrackAudio, connection refused. TrackAudio probably isn't running."
+          "Unable to connect to TrackAudio, connection refused. TrackAudio probably isn't running.",
         );
       } else {
         logger.error("WebSocket error:", err.message);
