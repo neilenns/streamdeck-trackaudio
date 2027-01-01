@@ -29,9 +29,9 @@ class VatsimManager extends EventEmitter {
   private async fetchData() {
     try {
       const response = await axios.get<VatsimData>(
-        "https://data.vatsim.net/v3/vatsim-data.json"
+        "https://data.vatsim.net/v3/vatsim-data.json",
       );
-      const data: VatsimData = response.data;
+      const data = response.data;
 
       this.emit("vatsimDataReceived", data);
     } catch (error) {
